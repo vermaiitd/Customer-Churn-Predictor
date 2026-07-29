@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Churn Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Customer Churn Predictor</h1>
+
+    <p>Predict whether a telecom customer will churn.</p>
+
+    <form action="/predict" method="POST">
+
+        <label>Gender</label>
+        <select name="gender" required>
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+        </select>
+
+        <label>Senior Citizen</label>
+        <select name="SeniorCitizen" required>
+            <option value="">Select</option>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+        </select>
+
+        <label>Partner</label>
+        <select name="Partner" required>
+            <option value="">Select</option>
+            <option>Yes</option>
+            <option>No</option>
+        </select>
+
+        <label>Dependents</label>
+        <select name="Dependents" required>
+            <option value="">Select</option>
+            <option>Yes</option>
+            <option>No</option>
+        </select>
+
+        <label>Tenure (Months)</label>
+        <input type="number" name="tenure" min="0" required>
+
+        <label>Phone Service</label>
+        <select name="PhoneService" required>
+            <option value="">Select</option>
+            <option>Yes</option>
+            <option>No</option>
+        </select>
+
+        <label>Multiple Lines</label>
+        <select name="MultipleLines" required>
+            <option value="">Select</option>
+            <option>Yes</option>
+            <option>No</option>
+            <option>No phone service</option>
+        </select>
+
+        <label>Internet Service</label>
+        <select name="InternetService" required>
+            <option value="">Select</option>
+            <option>DSL</option>
+            <option>Fiber optic</option>
+            <option>No</option>
+        </select>
+
+        <label>Online Security</label>
+        <select name="OnlineSecurity" required>
+            <option value="">Select</option>
+            <option>Yes</option>
+            <option>No</option>
+            <option>No internet service</option>
+        </select>
+
+        <label>Online Backup</label>
+        <select name="OnlineBackup" required>
+            <option value="">Select</option>
+            <option>Yes</option>
+            <option>No</option>
+            <option>No internet service</option>
+        </select>
+
+        <label>Device Protection</label>
+        <select name="DeviceProtection" required>
+            <option value="">Select</option>
+            <option>Yes</option>
+            <option>No</option>
+            <option>No internet service</option>
+        </select>
+
+        <label>Tech Support</label>
+        <select name="TechSupport" required>
+            <option value="">Select</option>
+            <option>Yes</option>
+            <option>No</option>
+            <option>No internet service</option>
+        </select>
+
+        <label>Streaming TV</label>
+        <select name="StreamingTV" required>
+            <option value="">Select</option>
+            <option>Yes</option>
+            <option>No</option>
+            <option>No internet service</option>
+        </select>
+
+        <label>Streaming Movies</label>
+        <select name="StreamingMovies" required>
+            <option value="">Select</option>
+            <option>Yes</option>
+            <option>No</option>
+            <option>No internet service</option>
+        </select>
+
+        <label>Contract</label>
+        <select name="Contract" required>
+            <option value="">Select</option>
+            <option>Month-to-month</option>
+            <option>One year</option>
+            <option>Two year</option>
+        </select>
+
+        <label>Paperless Billing</label>
+        <select name="PaperlessBilling" required>
+            <option value="">Select</option>
+            <option>Yes</option>
+            <option>No</option>
+        </select>
+
+        <label>Payment Method</label>
+        <select name="PaymentMethod" required>
+            <option value="">Select</option>
+            <option>Electronic check</option>
+            <option>Mailed check</option>
+            <option>Bank transfer (automatic)</option>
+            <option>Credit card (automatic)</option>
+        </select>
+
+        <label>Monthly Charges</label>
+        <input type="number" step="0.01" name="MonthlyCharges" required>
+
+        <label>Total Charges</label>
+        <input type="number" step="0.01" name="TotalCharges" required>
+
+        <button type="submit">Predict</button>
+
+    </form>
+
+    {% if prediction %}
+
+    <div class="result">
+        <h2>{{ prediction }}</h2>
+
+        <h3>Confidence: {{ confidence }}%</h3>
+
+        <div class="progress-bar">
+            <div class="progress" style="width: {{ confidence }}%;">
+                {{ confidence }}%
+            </div>
+        </div>
+    </div>
+
+    <div class="result">
+        <h2>Model Information</h2>
+
+        <p><strong>Algorithm:</strong> Random Forest</p>
+
+        <p><strong>Accuracy:</strong> 79.56%</p>
+
+        <p><strong>Dataset:</strong> IBM Telco Customer Churn</p>
+    </div>
+
+    <div class="result">
+    <h2>Feature Importance</h2>
+
+    <img src="{{ url_for('static', filename='feature_importance.png') }}"
+         alt="Feature Importance"
+         class="feature-image">
+</div>
+
+<div class="result">
+    <h2>Confusion Matrix</h2>
+
+    <img src="{{ url_for('static', filename='confusion_matrix.png') }}"
+         alt="Confusion Matrix"
+         class="feature-image">
+</div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
